@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>定价夺天下 | 智能定价利润驾驶舱</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <canvas id="matrix-canvas" aria-hidden="true"></canvas>
+
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <div class="brand-mark">P</div>
+          <div>
+            <div class="brand-name">定价夺天下</div>
+            <div class="brand-subtitle">智能定价利润驾驶舱</div>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Demo modules">
+          <a href="#overview" class="active">总览</a>
+          <a href="#fx">行情参考</a>
+          <a href="#settlement">结算建议</a>
+          <a href="#merchant">商户经营</a>
+          <a href="#growth">增长洞察</a>
+          <a href="#experiment">试点归因</a>
+          <a href="#report">AI 报告</a>
+        </nav>
+
+        <div class="side-status">
+          <span></span>
+          行情参考引擎在线
+        </div>
+      </aside>
+
+      <main class="main">
+        <section class="topbar" id="overview">
+          <div>
+            <p class="eyebrow">智能定价 · 利润增长</p>
+            <h1>定价夺天下利润驾驶舱</h1>
+          </div>
+          <div class="scenario-control">
+            <label for="scenario-select">示例数据</label>
+            <select id="scenario-select"></select>
+          </div>
+        </section>
+
+        <section class="hero-grid">
+          <div class="mission-panel">
+            <div class="mission-copy">
+              <p class="eyebrow">当前试点场景</p>
+              <h2 id="scenario-title"></h2>
+              <p id="scenario-summary"></p>
+            </div>
+            <div class="live-signal" aria-label="Live AI signal">
+              <div class="signal-ring"></div>
+              <div class="signal-core">
+                <span id="profit-score"></span>
+                <small>利润机会分</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="input-panel">
+            <div class="section-heading">
+              <span>输入数据</span>
+              <strong>实时样例</strong>
+            </div>
+            <div class="input-grid" id="input-grid"></div>
+          </div>
+        </section>
+
+        <section class="kpi-grid" id="kpi-grid"></section>
+
+        <section class="dashboard-grid two-col">
+          <article class="panel chart-panel" id="fx">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Module 01</p>
+                <h2>市场行情参考</h2>
+              </div>
+              <div class="confidence-pill" id="confidence-pill"></div>
+            </div>
+            <div class="chart-wrap">
+              <svg id="fx-chart" viewBox="0 0 720 300" role="img" aria-label="FX forecast chart"></svg>
+            </div>
+            <div id="rate-position"></div>
+            <div class="prediction-table" id="prediction-table"></div>
+          </article>
+
+          <article class="panel" id="settlement">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Module 02</p>
+                <h2>最优结算推荐</h2>
+              </div>
+              <button class="icon-button" id="refresh-button" title="重新计算">↻</button>
+            </div>
+            <div class="recommendation-main" id="recommendation-main"></div>
+            <div class="option-list" id="option-list"></div>
+          </article>
+        </section>
+
+        <section class="dashboard-grid two-col">
+          <article class="panel" id="merchant">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Module 03</p>
+                <h2>商户经营分析</h2>
+              </div>
+              <div class="health-meter">
+                <span id="health-score"></span>
+              </div>
+            </div>
+            <div class="merchant-grid" id="merchant-grid"></div>
+            <div class="anomaly-list" id="anomaly-list"></div>
+          </article>
+
+          <article class="panel" id="growth">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Module 04</p>
+                <h2>增长洞察与销售辅助</h2>
+              </div>
+              <div class="impact-total" id="impact-total"></div>
+            </div>
+            <div class="growth-list" id="growth-list"></div>
+          </article>
+        </section>
+
+        <section class="dashboard-grid two-col">
+          <article class="panel" id="experiment">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Module 05</p>
+                <h2>A/B 试点与利润归因</h2>
+              </div>
+              <div class="experiment-tag">试点期</div>
+            </div>
+            <div class="experiment-bars" id="experiment-bars"></div>
+            <div class="value-model" id="value-model"></div>
+          </article>
+
+          <article class="panel" id="report">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Module 06</p>
+                <h2>商户经营报告</h2>
+              </div>
+              <div class="segmented" role="group" aria-label="Report language">
+                <button class="active" data-lang="zh">中</button>
+                <button data-lang="en">EN</button>
+              </div>
+            </div>
+            <div class="report-card" id="report-card"></div>
+          </article>
+        </section>
+
+        <section class="panel full-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Closed Loop</p>
+              <h2>落地闭环执行流</h2>
+            </div>
+          </div>
+          <div class="flow-strip" id="flow-strip"></div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
